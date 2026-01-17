@@ -1,0 +1,324 @@
+/* # 📂 SURVIVAL VAULT - HOJA DE ESTILOS ORGANIZADA */
+/* **Cambios realizados:** Consolidación de estados, eliminación de redundancias y corrección estructural de contraste. */
+
+
+/* --- RAÍZ Y VARIABLES --- */
+:root {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --primary: #38bdf8;
+  --accent: #0ea5e9;
+  --text-main: #f8fafc;
+  --text-dim: #94a3b8;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --border: #334155;
+  /* Nuevas variables de contraste para estados claros */
+  --text-dark-vencido: #721c24;
+  --text-dark-alerta: #856404;
+}
+
+/* --- RESET BÁSICO --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* --- HEADER --- */
+.main-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.brand h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+.tagline {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+}
+
+/* --- FORMULARIO --- */
+.registro-section {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-group label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+input,
+select {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+  color: white;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+#btn-guardar {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary);
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#btn-guardar:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-eliminar {
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-eliminar:hover {
+  transform: scale(1.2);
+}
+
+/* --- NOTIFICACIONES --- */
+.notificacion {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(50px);
+  padding: 1rem 1.5rem;
+  color: white;
+  font-weight: bold;
+  border-radius: 0.8rem;
+  max-width: calc(100% - 40px);
+  z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.notificacion.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.alerta-exito {
+  background: var(--success);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+.alerta-error {
+  background: var(--danger);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* --- FILTROS --- */
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter-btn.active {
+  background: var(--primary);
+  color: var(--bg-body);
+  border-color: var(--primary);
+  font-weight: bold;
+}
+
+/* --- CARDS GRID --- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* --- ESTADO BASE DE LA CARD --- */
+.card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border-left: 6px solid var(--success);
+  position: relative;
+  transition: 0.3s;
+  color: var(--text-main); /* Aseguramos texto claro por defecto */
+}
+
+/* --- GESTIÓN DE ESTADOS (RAÍZ DEL CONTRASTE) --- */
+
+/* 1. Estado Crítico (Stock) */
+.card.status-critico {
+  border-left: 8px solid var(--warning);
+  background-color: rgba(245, 158, 11, 0.1);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+/* 2. Estado Agotado */
+.card.status-agotado {
+  filter: grayscale(1);
+  opacity: 0.6;
+  border-left: 8px solid var(--danger);
+}
+.card.status-agotado .qty-display {
+  color: var(--danger);
+}
+
+/* 3. Estado Vencido (Fondo Claro - Texto Oscuro estructural) */
+.card.status-vencido {
+  background-color: #f8d7da;
+  border: 2px solid #f5c6cb;
+  border-left: 8px solid var(--danger);
+}
+
+/* Reacción de los textos dentro de una card vencida */
+.card.status-vencido h4,
+.card.status-vencido .qty-display,
+.card.status-vencido .unit-label,
+.card.status-vencido .vencimiento-alerta {
+  color: var(--text-dark-vencido);
+}
+
+.card.status-vencido::before {
+  content: "⚠️ CADUCADO";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+/* 4. Estado Alerta Vencimiento (Fondo Claro - Texto Oscuro estructural) */
+.card.status-alerta-vencimiento {
+  background-color: #fff3cd;
+  border: 2px solid #ffeeba;
+  border-left: 8px solid var(--warning);
+}
+
+/* Reacción de los textos dentro de una card en alerta de tiempo */
+.card.status-alerta-vencimiento h4,
+.card.status-alerta-vencimiento .qty-display,
+.card.status-alerta-vencimiento .unit-label,
+.card.status-alerta-vencimiento .vencimiento-alerta {
+  color: var(--text-dark-alerta);
+}
+
+/* --- ELEMENTOS INTERNOS DE CARD --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+.card-header h4 {
+  font-size: 1.2rem;
+}
+.card-body {
+  margin-bottom: 1.5rem;
+}
+.qty-display {
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+}
+.unit-label {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.vencimiento-alerta {
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: block;
+  margin-top: 5px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.btn-qty {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
